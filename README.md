@@ -1,10 +1,12 @@
-# Heilzentrum Schwarzwald e.V.
+# Heilzentrum Schwarzwald e.V. – Website
 
-Statische Vereinswebsite (HTML + CSS, ohne Build-Schritt), veröffentlicht über GitHub Pages.
+Statische Website des Vereins (Deutsch, Englisch unter `/en/`), ausgeliefert über GitHub Pages.
 
-- `index.html` – Startseite: Verein, Tätigkeit, Wirkstätte Tunau, Mitmachen/Spenden, Kontakt
-- `impressum.html` – Impressum nach § 5 DDG
-- `datenschutz.html` – Datenschutzerklärung
-- `style.css` – Gestaltung (hell/dunkel)
+- Seiten: Start, Über uns, Angebote, Unser Ort, Unterstützen, Transparenz, Kontakt, Impressum, Datenschutz, Satzung
+- Gestaltung: `assets/style.css`, Skripte: `assets/site.js`
+- Schriften lokal (`assets/fonts/`, Fraunces und Source Sans 3, SIL Open Font License)
+- Bibliotheken lokal in `lib/` mit Lizenzdateien: PhotoSwipe 5 (MIT, Großansicht der Fotos), Motion (MIT, Animationen); Symbole aus Lucide (ISC)
+- Keine Cookies, kein Tracking, keine externen Einbindungen
+- Optionale barrierearme Ansicht über den Knopf im Seitenfuß
 
-Änderungen: Datei bearbeiten, committen – GitHub Pages aktualisiert die Seite nach etwa einer Minute.
+Hinweis: Eine eigene Domain (`heilzentrum-schwarzwald.de`) erst in den Pages-Einstellungen eintragen, wenn die DNS-Einträge bei INWX gesetzt sind.

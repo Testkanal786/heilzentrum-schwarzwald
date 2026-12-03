@@ -1,0 +1,269 @@
+/* VOICE: ruhig, naturnah, vertrauenswürdig
+   IDEA: ein Bildband über einen Ort im Südschwarzwald
+   PICTURE: eigene Fotos von Landschaft und Haus, groß und randlos
+   COLOUR and TYPE: Waldgrün aus dem Logo, Naturweiß, Sonnengelb als Akzent; Fraunces + Source Sans 3 (lokal)
+   LAYOUT: Vollbreite Bänder, Inhalt bis 1200px, alles stapelt unter 700px */
+
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2-variations"),url(fonts/fraunces-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+
+:root{color-scheme:light;--grun:#1C5714;--grun-d:#123D0D;--moos:#4E6B0E;--hell:#77B003;--sonne:#F5B800;--sonne-h:#F5D25A;
+--grund:#F5F2EA;--weiss:#fff;--blatt:#EAF1DD;--ink:#14261A;--leise:#4F5D54;--linie:#DED8C9;--nacht:#14261A;
+--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--grund);color:var(--ink);font:18px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--grun)}a:hover{color:var(--grun-d)}
+:focus-visible{outline:3px solid var(--sonne);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,48px);line-height:1.1}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+h3{font-size:clamp(21px,2vw,24px);margin-bottom:8px}
+p{margin:0 0 14px}p:last-child{margin-bottom:0}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(24px,4vw)}
+@media(min-width:1300px){.wrap{padding-inline:24px}}
+.band{padding-block:clamp(56px,7vw,88px)}
+.kicker{margin:0 0 8px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--moos);font-weight:600}
+.leise{color:var(--leise)}
+.weiss{background:var(--weiss)}.blatt{background:var(--blatt)}
+.sun{width:72px;height:6px;border-radius:3px;background:var(--sonne);margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--grun);color:#fff;border:2px solid var(--grun)}
+.btn:hover{background:var(--grun-d);border-color:var(--grun-d);color:#fff}
+.btn.rand{background:transparent;color:var(--grun)}.btn.rand:hover{background:var(--grun);color:#fff}
+.offen{background:#FFF3C4;border-radius:4px;padding:0 6px;font-weight:600;color:#5A4500}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;z-index:9}.skip:focus{left:8px}
+
+/* Kopf */
+.kopf{background:#fff;border-bottom:1px solid var(--linie)}
+.kopf .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:12px}
+.marke{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.marke img{width:72px;height:auto}
+.marke span{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;font-size:16px}
+.nav a{text-decoration:none;padding:8px 0}
+.nav a[aria-current=page]{font-weight:600;text-decoration:underline;text-decoration-color:var(--sonne);text-decoration-thickness:3px;text-underline-offset:6px}
+.sprache{display:flex;gap:6px;align-items:center;color:#8C9A90}
+.sprache a[lang]{padding:8px 2px}.sprache .an{font-weight:600}
+.nav .btn{min-height:44px;padding:8px 20px;color:#fff}
+@media(max-width:700px){.marke img{width:56px}.marke span{font-size:18px}.nav{gap:0 16px}}
+
+/* Unterseiten-Titel */
+.titel{background:var(--blatt);padding-block:clamp(48px,6vw,72px)}
+.titel p{font-size:20px;color:var(--leise);max-width:720px;margin-top:14px}
+.text{max-width:780px}
+.text h2{margin-top:40px}.text h2:first-child{margin-top:0}
+.text h3{margin-top:28px}
+.text ul{padding-left:22px}.text li{margin-bottom:8px}
+
+/* Startseite: Bildband */
+.held{background:var(--blatt)}
+.held>img{width:100%;height:clamp(320px,46vw,600px);object-fit:cover;object-position:center 60%}
+.held .wrap{margin-top:clamp(-260px,-18vw,-120px);position:relative;padding-bottom:56px}
+.karte{background:#fff;border-radius:24px;padding:clamp(28px,4vw,48px);max-width:640px;box-shadow:0 12px 40px rgba(20,38,26,.12)}
+.karte .lead{font-size:20px;color:var(--leise);margin-bottom:28px}
+@media(max-width:600px){.held .wrap{margin-top:-60px}}
+
+.zitat{text-align:center;max-width:900px;margin:0 auto}
+.zitat blockquote{margin:0 0 28px;font-family:var(--serif);font-size:clamp(23px,2.6vw,30px);line-height:1.4;text-wrap:balance}
+.sonnenlinie{border-top:6px solid var(--sonne)}
+
+.streifen{display:grid;gap:24px}
+.streif{display:flex;flex-wrap:wrap;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--linie)}
+.streif img{flex:1 1 420px;height:300px;object-fit:cover}
+.streif>div{flex:1 1 420px;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.streif:nth-child(even){flex-direction:row-reverse}
+@media(max-width:880px){.streif,.streif:nth-child(even){flex-direction:column}.streif img{flex:none;width:100%;height:240px}}
+
+.kopfzeile{display:flex;flex-wrap:wrap;gap:16px 56px;margin-bottom:36px}
+.kopfzeile h2{flex:1 1 300px;margin:0}.kopfzeile>div{flex:1.6 1 480px}
+.mosaik{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:12px}
+.mosaik img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.mosaik .gross{grid-column:span 2;grid-row:span 2}
+@media(max-width:760px){.mosaik{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+
+.fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 32px;padding-block:48px}
+.fakten p{margin:0;font-size:17px}.fakten .kicker{font-size:14px;margin-bottom:2px}
+
+/* Unterstützen (A1) */
+.hilfe{background:var(--grun);color:#F1F7EA}
+.hilfe h2{color:#fff;margin-bottom:12px}.hilfe .intro{max-width:700px;margin-bottom:36px}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.kachel{background:#fff;color:var(--ink);border-radius:20px;padding:28px}
+.kachel h3{font-size:21px}.kachel p{font-size:16px}
+.ueber{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}.ueber>div{flex:1 1 180px}
+.iban{font-weight:600;letter-spacing:.03em;white-space:nowrap}
+.giro{flex:none;width:112px;height:112px;border:2px dashed #8C9A90;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--leise);line-height:1.3}
+
+/* Listen, Tabellen */
+.dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px 28px;margin:0}
+.dl dt{color:var(--leise)}.dl dd{margin:0}
+@media(max-width:600px){.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:14px}}
+.paragraf h3{font-size:20px;margin:28px 0 8px}
+.hinweis{background:var(--blatt);border-radius:16px;padding:20px 24px;font-size:17px}
+
+/* Fuß */
+.fuss{background:var(--nacht);color:#D9E0DB;font-size:16px}
+.fuss a{color:#D9E0DB}
+.fuss .spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px;padding-block:56px 28px}
+.fuss .name{font-family:var(--serif);font-size:20px;color:#fff;margin-bottom:8px}
+.fuss .lab{color:#fff;font-weight:600;margin-bottom:8px}
+.fuss .leiste{border-top:1px solid #2F4A2A;display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:16px 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.karte h1{margin-bottom:16px}
+.ueber>.giro{flex:none}
+@media(max-width:880px){.streif>div{flex:none}}
+.btn.paypal{background:#003087;border-color:#003087;color:#fff}
+.btn.paypal:hover{background:#00205B;border-color:#00205B;color:#fff}
+.giro-bild{flex:none;margin:0;text-align:center;font-size:13px;color:var(--leise)}
+.giro-bild img{width:120px;height:120px;border:1px solid var(--linie);border-radius:8px}
+
+/* Über uns */
+.abschnitt-kopf{max-width:720px;margin-bottom:36px}
+.leit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.leit{background:var(--grund);border-radius:20px;padding:28px 28px 28px 24px;display:flex;gap:18px;align-items:flex-start;font-size:18px}
+.leit svg{flex:none;margin-top:2px}
+.zweck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.zweck{background:#fff;border:1px solid var(--linie);border-radius:22px;padding:32px;display:flex;flex-direction:column}
+.zweck .ico{width:64px;height:64px;border-radius:50%;background:var(--blatt);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.zweck p{color:var(--leise);font-size:17px}
+.zweck .para{margin-top:auto;padding-top:14px;font-size:14px;color:var(--moos);font-weight:600}
+.selbstlos{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:28px;background:#fff;border-radius:20px;padding:24px 28px;border-left:0}
+.selbstlos p{flex:1 1 420px;margin:0}
+.personen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:20px}
+.person{background:#fff;border-radius:20px;padding:24px 28px;border:1px solid var(--linie)}
+.person .rolle{margin:0 0 4px;font-size:15px;color:var(--moos);font-weight:600}
+.person .nm{margin:0;font-family:var(--serif);font-size:22px;font-weight:600}
+.leit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.leit-grid{grid-template-columns:1fr}}
+
+/* Über uns – Variante 1 (Bildband) */
+.bildtitel{position:relative;background:var(--nacht);color:#fff}
+.bildtitel>img{width:100%;height:clamp(300px,32vw,440px);object-fit:cover;object-position:center 45%;opacity:.55}
+.bildtitel .wrap{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(28px,4vw,56px)}
+.bildtitel h1{color:#fff;font-size:clamp(40px,5vw,56px);margin-bottom:14px}
+.bildtitel p{max-width:720px;font-size:clamp(17px,1.6vw,21px);color:#F1F7EA;margin:0}
+.zweispalt{display:flex;flex-wrap:wrap;gap:24px 72px}
+.zweispalt>.links{flex:1 1 280px}.zweispalt>.rechts{flex:2.2 1 560px}
+.leitsatz{margin:0;padding:22px 0;border-top:1px solid var(--linie);font-family:var(--serif);font-size:clamp(19px,1.8vw,22px);line-height:1.45}
+.fotokarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.fotokarte{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--linie)}
+.fotokarte .bild{position:relative}
+.fotokarte .bild img{width:100%;height:230px;object-fit:cover}
+.fotokarte .badge{position:absolute;left:24px;bottom:-28px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(20,38,26,.15);display:flex;align-items:center;justify-content:center}
+.fotokarte .txt{padding:44px 28px 28px}
+.fotokarte h3{font-size:22px;line-height:1.2;margin-bottom:10px}
+.fotokarte p{color:var(--leise);font-size:17px}
+.trennzeile{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:32px;padding-top:28px;border-top:1px solid var(--linie)}
+.trennzeile p{margin:0;flex:1 1 420px}
+.vorstandzeile{display:flex;flex-wrap:wrap;gap:12px 56px;align-items:baseline;padding-block:56px}
+.vorstandzeile h2{margin:0;font-size:32px}
+.vorstandzeile p{margin:0;font-size:20px}.vorstandzeile span{color:var(--leise)}
+.vorstandzeile{align-items:center;gap:20px 64px}
+.vorstandzeile .vp .nm{margin:0;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+.vorstandzeile .vp .rl{margin:4px 0 0;font-size:16px;color:var(--moos);font-weight:600}
+
+/* Überarbeitung nach frontend-design: keine Großbuchstaben-Etiketten */
+.kicker{text-transform:none;letter-spacing:0;font-size:16px}
+.fakten .lab{margin:0 0 2px;font-size:15px;font-weight:600;color:var(--moos)}
+.kopfzeile p strong{font-weight:600}
+/* Ein einziger Moment Bewegung: die Titelkarte hebt sich beim Laden */
+@keyframes heben{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.held .karte{animation:heben .7s cubic-bezier(.2,.7,.2,1) both .15s}
+
+/* Galerien mit Großansicht */
+.galerie a{display:block;border-radius:18px;overflow:hidden;cursor:zoom-in}
+.galerie a img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .5s ease}
+.galerie a:hover img{transform:scale(1.03)}
+.mosaik a.gross{grid-column:span 2;grid-row:span 2}
+
+/* Umschalter im Fuß */
+.ba-schalter{margin-left:auto;background:transparent;color:#D9E0DB;border:1px solid #47604A;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.ba-schalter:hover{border-color:#D9E0DB;color:#fff}
+@media(max-width:600px){.ba-schalter{margin-left:0}}
+
+/* Barrierearme Ansicht – nur wenn eingeschaltet, Standarddesign bleibt unberührt */
+html.ba body{font-size:20px;line-height:1.75}
+html.ba{--leise:#14261A;--moos:#2F4A0A;--linie:#8C9A90}
+html.ba a{text-decoration:underline;text-underline-offset:3px}
+html.ba .btn{text-decoration:none}
+html.ba :focus-visible{outline:4px solid #000;outline-offset:3px;box-shadow:0 0 0 7px var(--sonne)}
+html.ba .bildtitel>img{opacity:.3}
+html.ba .karte .lead,html.ba .titel p,html.ba .zitat blockquote{color:var(--ink)}
+html.ba .fuss,html.ba .fuss a{color:#fff}
+html.ba .hilfe{color:#fff}
+html.ba *,html.ba *::before,html.ba *::after{animation:none!important;transition:none!important}
+html.ba .galerie a:hover img{transform:none}
+html.ba .nav{font-size:18px}
+h1,h2,h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+
+/* Kopf: drei Gruppen mit Luft dazwischen – Menü | Sprache | Spenden */
+.kopf .wrap{padding-block:16px}
+.nav{gap:4px 34px}
+.sprache{margin-left:14px;padding-left:28px;border-left:1px solid var(--linie);font-size:15px;gap:10px}
+.sprache span[aria-hidden]{display:none}
+.sprache a[lang]{color:var(--leise)}.sprache a.an{color:var(--grun)}
+.nav .btn{margin-left:8px}
+@media(max-width:1100px){.nav{gap:4px 24px}.sprache{margin-left:0;padding-left:18px}}
+@media(max-width:700px){.sprache{border-left:0;padding-left:0}.nav .btn{margin-left:0}}
+
+/* Kopf mit Aktionen; am Handy Menü-Knopf statt drei Zeilen Links */
+.kopf .wrap{flex-wrap:nowrap}
+.nav{margin-left:auto}
+.aktionen{order:3;display:flex;align-items:center;gap:10px}
+.aktionen .btn{min-height:44px;padding:8px 20px;margin-left:8px}
+.menu-knopf{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--linie);background:#fff;color:var(--grun);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+@media(max-width:860px){
+ .kopf .wrap{flex-wrap:wrap;position:relative}
+ .marke img{width:52px}.marke span{font-size:17px}
+ .menu-knopf{display:inline-flex}
+ .aktionen .btn{margin-left:0;padding:8px 16px}
+ .nav{display:none;order:4;flex-basis:100%;flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:8px 0 4px;border-top:1px solid var(--linie);font-size:18px}
+ .nav.auf{display:flex;animation:menue .25s ease both}
+ .nav a{padding:12px 0;width:100%}
+ .sprache{margin:8px 0 0;padding:0;border:0}
+}
+@media(max-width:420px){.marke span{display:none}}
+@keyframes menue{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Sprache oben rechts in einer schmalen Leiste */
+.oberleiste{border-bottom:1px solid #EFEBE1}
+.oberleiste .wrap{display:flex;justify-content:flex-end;padding-block:4px}
+.oberleiste .sprache{margin:0;padding:0;border:0;font-size:14px;gap:4px}
+.oberleiste .sprache span[aria-hidden]{display:inline;color:var(--linie)}
+.oberleiste .sprache a[lang]{padding:6px 6px;min-height:32px;display:inline-flex;align-items:center}
+.kopf>.wrap{padding-block:12px}
+.oberleiste .sprache a[lang]{text-decoration:none}
+.oberleiste .sprache a.an{font-weight:600;color:var(--grun)}
+.oberleiste .sprache a[lang]:hover{text-decoration:underline}
+
+/* ---------- Bewegung (nur mit Klasse .anim: nicht bei „Bewegung reduzieren“ und nicht in der barrierearmen Ansicht) ---------- */
+html.anim :is(.band h2,.zitat,.trennzeile,.kopfzeile>div,.titel h1,.titel p,.text>*,.streif,.fotokarte,.mosaik>a,.leitsatz,.fakten>div,.raster>.kachel,.dl>*,.vorstandzeile>*,.leit-grid>*){opacity:0}
+/* sanfte Seitenwechsel (Chrome, Edge, Safari 18.2+; andere Browser wechseln normal) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.kopf{view-transition-name:kopf}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Rückmeldung auf Zeigen und Tippen */
+.btn{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.streif img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.streif{overflow:hidden}.streif:hover img{transform:scale(1.04)}
+.fotokarte{transition:transform .35s ease,box-shadow .35s ease}
+.fotokarte:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,38,26,.12)}
+.fotokarte .bild{overflow:hidden}
+.nav a{transition:color .2s}
+.sun{transform-origin:left center}
+html.ba .btn:hover,html.ba .fotokarte:hover,html.ba .streif:hover img{transform:none;box-shadow:none}
+
+/* Unterstützen: heller, dezenter Hintergrund mit Schwarzwaldhügeln statt Vollfläche Grün */
+.hilfe{position:relative;color:var(--ink);background:linear-gradient(180deg,#F5F2EA 0%,#EEF3E4 100%);isolation:isolate}
+.hilfe::after{content:"";position:absolute;inset:auto 0 0 0;height:clamp(140px,18vw,260px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20260%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20150%20C180%2090%20330%20120%20470%20150%20S760%2080%20930%20110%20S1240%20160%201440%20100%20V260%20H0Z%22%20fill%3D%22%23DFEBCD%22/%3E%3Cpath%20d%3D%22M0%20190%20C220%20140%20400%20170%20600%20185%20S900%20130%201100%20160%20S1330%20200%201440%20170%20V260%20H0Z%22%20fill%3D%22%23D2E3BA%22/%3E%3Cpath%20d%3D%22M0%20230%20C260%20200%20520%20215%20760%20225%20S1150%20200%201440%20215%20V260%20H0Z%22%20fill%3D%22%23C6DAA8%22/%3E%3C/svg%3E") bottom/100% 100% no-repeat;z-index:-1;pointer-events:none}
+.hilfe h2{color:var(--grun)}
+.hilfe .intro{color:var(--leise)}
+.hilfe .kachel{border:1px solid var(--linie);box-shadow:0 10px 30px rgba(20,38,26,.07)}
+html.ba .hilfe{color:var(--ink)}
+.held,.bildtitel{overflow:clip}
+.streif img[src*="haus.jpg"]{object-position:center 88%}.fotokarte img[src*="haus.jpg"]{object-position:center 88%}
